@@ -1,4 +1,10 @@
 
+## Mon Dec  7 00:00:00 2026 - T1w intensities
+tpl-MNI305_T1w.nii.gz is rescaled from the float values of the MNI's file
+(average305_t1_tal_lin.nii of mni305_lin_nifti.zip): round(1e4 * x / P99.9(x)), as int16
+(scripts/rescale_t1w.py). The previous copy had truncated them to whole numbers before
+rescaling them, which left 111 distinct intensities (now 9,841).
+
 ## Tue Jan  4 00:00:00 2022 - TemplateFlow Manager Upload
 Populated contents after NIfTI sanitizing by the TF Manager.
 
