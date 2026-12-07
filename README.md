@@ -1,52 +1,66 @@
-# MNI 305 Average Brain Stereotaxic Registration Model
+# MNI Average Brain (305 MRI) Stereotaxic Registration Model
 
-This is a version of the MNI Average Brain (an average of 305 T1-weighted MRI scans, linearly transformed to Talairach space) specially adapted for use with the MNI Linear Registration Package (`mni_reg`).
+An average of the T1-weighted MRI scans of 305 young adults, registered linearly to an
+approximation of the stereotaxic space of the Talairach and Tournoux atlas, built at the
+Montreal Neurological Institute (MNI) by Evans et al. (1992, 1993). It defined the MNI space,
+and it is the model to which the MNI's linear registration program `mritotal`
+(Collins et al., 1994) registers brains by default
+(https://nist.mni.mcgill.ca/mni-average-brain-305-mri/).
+
+## Participants
+
+305 young, normal, right-handed adults (239 men, 66 women; age 23.4 ± 4.1 years), from a
+database of MRI scans of volunteers at the MNI, scanned on a Philips Gyroscan 1.5 T:
+T1-weighted spin echo, TR 400 ms, TE 30 ms, 64 contiguous transverse slices of 2 mm, on a
+256 × 256 matrix (Evans et al., 1993).
 
 ## Methods
 
-In order to overcome the idiosyncrasies of using a single subject brain as a template, in the early 1990s Evans and colleagues introduced the concept of a statistical MRI atlas for brain mapping (Evans et al., 1992a,b, 1993). The MNI305 atlas was constructed in two steps.
+The average was built in two stages (Evans et al., 1993). First, landmarks identified by hand
+on each scan (the anterior and posterior commissures and the extent of the brain) defined a
+linear transformation of nine parameters (three translations, three rotations and three scales)
+into Talairach space; the scans were resampled, normalized to the same mean intensity and
+averaged. Second, each original scan was registered automatically to that first average, by
+multi-scale cross-correlation with the same nine parameters (Collins et al., 1994), and the
+registered scans were averaged again, which reduced the subjectivity of the landmarks and
+sharpened the average. The average was computed on a grid of 256 × 256 × 160 voxels of
+0.67 × 0.86 × 0.75 mm, then resampled at 1 mm.
 
-First, anatomical landmarks were manually identified in T1-weighted MRI scans from young healthy subjects. These landmarks were chosen from the Talairach and Tournoux atlas and thus the final aver- age and space approximated Talairach space. Landmarks from each subject were fitted together via least-squares linear regression that matched the resulting AC-PC line to the original Talairach and Tournoux atlas. This yielded a first-pass average T1-weighted MRI volume.
+Because the registration is linear, the anatomical differences that remain between brains blur
+the average, which is somewhat larger than most individual brains. The MNI notes that its Z
+coordinate is about +3.5 mm relative to that of the Talairach atlas.
 
-Second, each native MRI volume was automatically mapped to the manually-derived average MRI to reduce the impact of order effects, manual errors and to create a sharper average. The mapping was not performed according to Talairach’s piecewise linear model but used a whole-brain linear (9-parameter) image similarity residual (Collins et al., 1994). The resultant template is thus an approx- imation of the original Talairach space and the Z-coordinate is approximately +3.5 mm relative to the Talairach coordinate.
+Colin Holmes made the brain mask semi-automatically. Its holes are filled, so it is one
+connected volume that includes non-brain tissue such as the CSF of the ventricles. The MNI's
+registration package (`mni_autoreg`) needs the head mask for nonlinear registration.
 
-This process resulted in the original MNI305 atlas that has sub- sequently defined the MNI space. Note that, under constraints of linear alignment, residual non-linear anatomical variability across subjects gives rise to a “virtual convolution” (Evans et al., 1993) that somewhat enlarges the template compared with most individual brains.
+## Files
 
+The files come from the MNI's NIfTI distribution (`mni305_lin_nifti.zip`). The masks are the
+MNI's, stored as uint8. The T1w is stored as int16 with a scaling slope (`scl_slope` 0.00338,
+`scl_inter` 0; `scripts/rescale_t1w.py`), so it reads as the MNI's values, 0 to 110.8, within
+0.0017. The copy added to TemplateFlow in 2022 had only 111 distinct intensities, because its
+values had been truncated to whole numbers before rescaling; it was replaced in December 2026.
+The NIfTI sform and qform codes of all three files are 4.
 
-This is a version of the MNI Average Brain (an average of 305
-T1-weighted MRI scans, linearly transformed to Talairach space)
-specially adapted for use with the MNI Linear Registration Package
-(mni_reg).  Included in this package are the following files:
+| Files | Content |
+|---|---|
+| `res-1` `T1w` | The average, at 1 mm (172 × 220 × 156 voxels) |
+| `res-1` `desc-brain_mask` | Brain mask, including the CSF of the ventricles |
+| `res-2` `desc-head_mask` | Head mask, at 2 mm (86 × 111 × 79 voxels) |
 
-     average_305.mnc 
-	a version of the average MRI that covers the whole brain
-        (unlike the original Talairach atlas), sampled with 1mm cubic
-        voxels
-     average_305_mask.mnc 
-	a mask of the brain in average_305.mnc, semi-automatically
-        created by Dr. Colin Holmes <colin@pet.mni.mcgill.ca>.  Note
-        that this mask has had holes filled in, so it is a connected
-        volume but includes non-brain tissue (eg. the CSF in the
-        ventricles)
-     average_305_headmask.mnc 
-	another mask, required for nonlinear mode
+## License
 
-Here's a brief summary of what you need to do:
+The template is distributed under the MNI's copyright notice (`LicenseRef-HPND-MNI`, in `LICENSE`).
 
-1) Build and install the entire MNI AutoReg package, as described in
-   the README with that package. 
+## References
 
-2) Install the model:
-     * ./configure --prefix=/usr/local/mni
-	     or where you installed mni_autoreg
-
-     * make
-
-     * make install
-
-Now, you're ready to try out mritotal on real data.  See the file
-TESTING included with MNI AutoReg for instructions on doing this.
-
-Any problems with this package should be reported to 
-Andrew Janke <a.janke@gmail.com>, or
-Louis Collins <louis@bic.mni.mcgill.ca>.
+- Collins DL, Neelin P, Peters TM, Evans AC (1994). Automatic 3D intersubject registration of MR
+  volumetric data in standardized Talairach space. J Comput Assist Tomogr 18(2):192-205.
+  https://doi.org/10.1097/00004728-199403000-00005
+- Evans AC, Marrett S, Neelin P, Collins DL, Worsley KJ, Dai W, Milot S, Meyer E, Bub D (1992).
+  Anatomical mapping of functional activation in stereotactic coordinate space. NeuroImage
+  1(1):43-53. https://doi.org/10.1016/1053-8119(92)90006-9
+- Evans AC, Collins DL, Mills SR, Brown ED, Kelly RL, Peters TM (1993). 3D statistical
+  neuroanatomical models from 305 MRI volumes. In: IEEE Conference Record, Nuclear Science
+  Symposium and Medical Imaging Conference, pp 1813-1817. https://doi.org/10.1109/NSSMIC.1993.373602
