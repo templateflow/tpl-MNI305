@@ -9,12 +9,50 @@
     "Esteban O"
   ],
   "Identifier": "MNI305",
-  "License": "See LICENSE file",
+  "License": "LicenseRef-HPND-MNI",
   "Name": "MNI Average Brain (305 MRI) Stereotaxic Registration Model",
   "ReferencesAndLinks": [
     "https://doi.org/10.1097/00004728-199403000-00005",
     "https://doi.org/10.1109/NSSMIC.1993.373602",
     "https://www.mcgill.ca/bic/software/tools-data-analysis/anatomical-mri/atlases/mni-305"
   ],
-  "Species": "Homo sapiens"
+  "Species": "Homo sapiens",
+  "res": {
+    "1": {
+      "zooms": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shape": [
+        172,
+        220,
+        156
+      ],
+      "origin": [
+        -86.095,
+        -126.51,
+        -68.25
+      ]
+    },
+    "2": {
+      "zooms": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "shape": [
+        86,
+        111,
+        79
+      ],
+      "origin": [
+        -86.095,
+        -126.51,
+        -68.25
+      ]
+    }
+  },
+  "BIDSVersion": "1.11.0",
+  "TemplateFlowVersion": "2.0.0"
 }
